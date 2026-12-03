@@ -1,6 +1,6 @@
 {
-  "name": "コメント数通知",
-  "author": "自作",
-  "link": "https://onecomme.com",
-  "description": "💬 アイコンと累計コメント数を一時表示するテンプレート"
+  "name": "プリズム / 声で動くクリスタルゴーレム",
+  "author": "ForestGecko",
+  "link": "https://github.com/ForestGecko/comment-counter-notification",
+  "description": "マイク音量でコアが発光し、装甲と結晶が動く独立マスコット。付属ローカルツールを先に起動してください。"
 }

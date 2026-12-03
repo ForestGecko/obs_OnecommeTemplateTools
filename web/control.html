@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>プリズム / Dragon Mascot</title><link rel="stylesheet" href="/control.css"></head>
+<body>
+<header><a class="brand" href="/">✦ <span>CRYSTAL GOLEM</span></a><span class="local">● LOCAL ONLY</span></header>
+<main>
+ <section class="intro"><div class="eyebrow">A SENTINEL FOR YOUR STREAM</div><h1>静かな結晶に、声が宿る。</h1><p>声を感じて、コアが灯る。精密な結晶の守護者。<br>配信の隅で、ゴーレムの「プリズム」が静かに佇みます。</p></section>
+ <div class="workspace">
+  <section class="preview-card" aria-label="マスコットプレビュー"><div class="preview-title"><span>LIVE PREVIEW</span><span id="connection">接続中…</span></div><iframe src="/overlay.html" title="プリズムの動き" id="preview"></iframe><div class="nameplate"><span>PRISM</span><small>CRYSTALLINE SENTINEL / VOICE REACTIVE</small></div><div class="preview-note">背景の模様は配信に表示されません</div></section>
+  <section class="settings-card">
+   <div class="section-title"><span class="step">01</span><h2>声をつなぐ</h2></div>
+   <label for="device">入力するマイク</label><div class="device-row"><select id="device"><option value="">既定のマイク</option></select><button class="icon-button" id="refresh" aria-label="マイク一覧を更新">↻</button></div>
+   <div class="meter-row"><span>INPUT LEVEL</span><span id="level-value">0%</span></div><div class="meter"><div id="meter-fill"></div><i id="threshold-line"></i></div>
+   <div class="actions"><button id="start" class="primary">マイクを接続</button><button id="stop" disabled>停止</button><button id="demo">動きを試す</button></div>
+   <p id="status" role="status">マイクを接続するか、「動きを試す」でプレビューできます。</p>
+   <div class="divider"></div>
+   <div class="section-title"><span class="step">02</span><h2>反応を整える</h2></div>
+   <label class="range-label" for="threshold">音のしきい値 <output id="threshold-output"></output></label><input id="threshold" type="range" min="0.001" max="0.2" step="0.001" value="0.025"><p class="hint">無言でもコアが反応するときは、右へ動かしてください。</p>
+   <label class="range-label" for="gain">コアの反応感度 <output id="gain-output"></output></label><input id="gain" type="range" min="0.5" max="8" step="0.1" value="2.5">
+   <label class="range-label" for="motion">装甲・浮遊結晶の動き <output id="motion-output"></output></label><input id="motion" type="range" min="0" max="1" step="0.05" value="0.7">
+  </section>
+ </div>
+ <section class="placement"><div><div class="section-title"><span class="step">03</span><h2>配信に置く</h2></div><p>OBSのブラウザソースに、このURLを追加。幅1920・高さ1080がおすすめです。</p><div class="copy-row"><input id="overlay-url" readonly aria-label="OBS用URL"><button id="copy">コピー</button></div><p class="hint">この操作画面を開いたまま使います。音声は再生・録音せず、音量値だけをPC内で共有します。</p></div><div class="position-controls"><label for="side">表示する隅</label><select id="side"><option value="right">右下</option><option value="left">左下</option></select><label class="range-label" for="size">キャラクターの幅 <output id="size-output"></output></label><input id="size" type="range" min="120" max="600" step="10" value="300"><label class="range-label" for="bottom">下の余白 <output id="bottom-output"></output></label><input id="bottom" type="range" min="0" max="300" step="5" value="20"><label class="range-label" for="inset">横の余白 <output id="inset-output"></output></label><input id="inset" type="range" min="0" max="300" step="5" value="30"></div></section>
+ <footer>プリズムはカメラを使わず、声の大きさに反応します。顔・体のトラッキングや音声変換は含みません。</footer>
+</main><script src="/control.js"></script></body></html>
