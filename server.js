@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-const DEFAULT_SETTINGS = { threshold: 0.025, gain: 2.5, size: 300, side: 'right', bottom: 20, inset: 30, motion: 0.7 };
+const DEFAULT_SETTINGS = { threshold: 0.025, gain: 2.5, size: 440, side: 'right', bottom: 0, inset: 20, motion: 0.7 };
 function createServer() {
   const clients = new Set();
   let owner = null;
