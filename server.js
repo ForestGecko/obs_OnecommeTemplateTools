@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-const DEFAULT_SETTINGS = { threshold: 0.025, gain: 2.5, size: 440, side: 'right', bottom: 0, inset: 20, motion: 0.7, yaw: 90, tilt: 0, upAxis: 'z', tint: 'silver' };
+const DEFAULT_SETTINGS = { threshold: 0.025, gain: 2.5, size: 440, side: 'right', bottom: 0, inset: 20, motion: 0.7, yaw: 90, tilt: 0, upAxis: 'z', tint: 'painted' };
 function createServer() {
   const clients = new Set();
   let owner = null;
@@ -18,6 +18,7 @@ function createServer() {
   }, 500);
   timer.unref();
   const files = {
+    '/paint.js': ['paint.js', 'text/javascript'],
     '/model.stl': ['model.stl', 'application/octet-stream'],
     '/vendor/three.module.js': ['vendor/three.module.js', 'text/javascript'],
     '/vendor/STLLoader.js': ['vendor/STLLoader.js', 'text/javascript'],
@@ -74,7 +75,7 @@ function createServer() {
               next[key] = data[key];
             }
           }
-          for (const [key, allowed] of Object.entries({upAxis:['z','y'],tint:['jade','silver']})) {
+          for (const [key, allowed] of Object.entries({upAxis:['z','y'],tint:['jade','silver','painted']})) {
             if(Object.hasOwn(data,key)){if(!allowed.includes(data[key]))throw Error('Invalid '+key);next[key]=data[key];}
           }
           if (Object.hasOwn(data, 'side')) {

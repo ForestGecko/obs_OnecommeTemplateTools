@@ -14,7 +14,7 @@ test('ローカル接続・音量共有・操作権・入力検証・切断復�
   const model = await fetch(`${base}/model.stl`);
   assert.equal(model.status, 200);
   await model.body.cancel();
-  assert.equal((await post('settings', {yaw:90,upAxis:'z',tint:'silver'})).status,200);
+  assert.equal((await post('settings', {yaw:90,upAxis:'z',tint:'painted'})).status,200);
   assert.equal((await post('settings', {upAxis:'invalid'})).status,400);
   assert.equal((await fetch(`${base}/meter-worklet.js`)).status, 200);
   assert.equal((await fetch(`${base}/server.js`)).status, 404);

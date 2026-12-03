@@ -105,12 +105,12 @@ $('copy').onclick = async () => {
 for (const key of settingsKeys) $(key).addEventListener('input', () => {
   labels(); clearTimeout(settingsTimer);
   settingsTimer = setTimeout(async () => {
-    try { const data = settings(); await api('settings', data); localStorage.setItem('stl-settings-v1', JSON.stringify(data)); }
+    try { const data = settings(); await api('settings', data); localStorage.setItem('stl-settings-v2', JSON.stringify(data)); }
     catch (error) { status(`設定を保存できませんでした：${error.message}`, true); }
   }, 100);
 });
 try {
-  const saved = JSON.parse(localStorage.getItem('stl-settings-v1') || '{}');
+  const saved = JSON.parse(localStorage.getItem('stl-settings-v2') || '{}');
   for (const key of settingsKeys) if (Object.hasOwn(saved, key)) $(key).value = saved[key];
 } catch { /* ストレージが無効な場合も既定値で動作する */ }
 labels(); api('settings', settings()).catch(error => status(error.message, true));

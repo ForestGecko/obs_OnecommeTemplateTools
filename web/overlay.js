@@ -1,10 +1,11 @@
 import * as THREE from 'three';
+import { applyPaint } from './paint.js';
 import { STLLoader } from './vendor/STLLoader.js';
 const mascot = document.getElementById('mascot');
 const art = document.getElementById('art');
 const status = document.getElementById('render-status');
 const motion = new VoiceMotion();
-let state = { level: 0, active: false, settings: { threshold:.025, gain:2.5, motion:.7, yaw:90, tilt:0, upAxis:'z', tint:'silver' } };
+let state = { level: 0, active: false, settings: { threshold:.025, gain:2.5, motion:.7, yaw:90, tilt:0, upAxis:'z', tint:'painted' } };
 let received = 0;
 const events = new EventSource('/events');
 events.addEventListener('state', event => {
@@ -33,8 +34,10 @@ try {
  const fill = new THREE.DirectionalLight(0xabb9ff,1.5);fill.position.set(3,0,4);scene.add(fill);
  const geometry = await new STLLoader().loadAsync('/model.stl');
  if (!geometry.attributes.position?.count) throw Error('STLに頂点がありません');
- const original = geometry.clone();
+
  const material = new THREE.MeshStandardMaterial({color:0x619c91,metalness:.25,roughness:.3,emissive:0x22bfa1,emissiveIntensity:.05});
+ const paint = applyPaint(THREE,material,geometry);
+ const original = geometry.clone();
  const mesh = new THREE.Mesh(geometry,material);
  const pivot = new THREE.Group();pivot.add(mesh);scene.add(pivot);
  let axis;
@@ -75,6 +78,9 @@ try {
   pivot.position.y=Math.sin(now/650)*.012*amount+pose.amount*.015*amount;
   material.color.setHex(s.tint==='silver'?0xb9cbd9:0x619c91);
   material.emissiveIntensity=.035+pose.amount*.65;
+  paint.uPaint.value=s.tint==='painted'?1:0;
+  paint.uVoice.value=pose.amount;
+  renderer.domElement.dataset.palette=s.tint;
   mascot.classList.toggle('speaking',pose.open);
   renderer.domElement.dataset.energy=pose.amount.toFixed(3);
   renderer.domElement.dataset.yaw=String(s.yaw);
