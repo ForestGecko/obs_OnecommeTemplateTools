@@ -11,6 +11,7 @@ test('ローカル接続・音量共有・操作権・入力検証・切断復�
   const post = (path, data, origin = base) => fetch(`${base}/api/${path}`, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
   assert.equal((await fetch(base)).status, 200);
   assert.equal((await fetch(`${base}/overlay.html`)).status, 200);
+  assert.equal((await fetch(`${base}/golem.png`)).status, 200);
   assert.equal((await fetch(`${base}/meter-worklet.js`)).status, 200);
   assert.equal((await fetch(`${base}/server.js`)).status, 404);
   assert.equal((await post('start', {}, 'https://example.com')).status, 403);

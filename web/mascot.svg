@@ -1,64 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" role="img" aria-label="精密な結晶装甲と光るコアを持つ、口のないクリスタルゴーレム">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="大きなエメラルド結晶と重厚な装甲を持つ、口のないゴーレム">
 <defs>
- <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5e9f3"/><stop offset=".23" stop-color="#5e96b6"/><stop offset=".5" stop-color="#394c80"/><stop offset="1" stop-color="#131b37"/></linearGradient>
- <linearGradient id="dark" x2="1" y2="1"><stop stop-color="#2c3c5d"/><stop offset="1" stop-color="#0c1228"/></linearGradient>
- <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#d4ffff"/><stop offset=".45" stop-color="#80b9e8"/><stop offset="1" stop-color="#8a79c9"/></linearGradient>
- <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#c5c5ff"/><stop offset=".5" stop-color="#6a6bba"/><stop offset="1" stop-color="#26365d"/></linearGradient>
- <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".25" stop-color="#a8fffb"/><stop offset=".65" stop-color="#56ccdf"/><stop offset="1" stop-color="#4c70a8"/></radialGradient>
- <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
+ <radialGradient id="emerald"><stop stop-color="#eefff1" stop-opacity=".8"/><stop offset=".4" stop-color="#74ffac" stop-opacity=".5"/><stop offset="1" stop-color="#1cff83" stop-opacity="0"/></radialGradient>
 </defs>
-<g stroke="#18243e" stroke-width="2" stroke-linejoin="miter">
- <g id="tail" fill="url(#violet)" stroke="#93b1db" stroke-width="1">
-  <path d="M61 151l12-30 11 30-11 24z"/><path d="M73 122v51l11-22z" fill="#384b7d"/>
-  <path d="M323 99l14-32 12 32-12 27z"/><path d="M337 68v57l12-26z" fill="#394f7b"/>
-  <path d="M341 307l8-20 9 20-9 19z"/><path d="M349 288v37l9-18z" fill="#354572"/>
- </g>
- <g id="body">
-  <g fill="url(#dark)"><path d="M151 311l-8 65 25 31 26-20 1-74z"/><path d="M207 312l1 76 26 19 26-31-9-65z"/></g>
-  <path d="M149 327l-5 53 24 15 20-24-8-42z" fill="url(#armor)"/><path d="M151 330l17 16v47l-24-13z" fill="#79a9c7"/>
-  <path d="M221 328l-9 43 22 24 23-15-6-53z" fill="url(#armor)"/><path d="M234 345v48l23-13-6-51z" fill="#374a76"/>
-  <path d="M144 382l24 14 20-13 8 31-22 20-45-7 2-25z" fill="url(#dark)"/><path d="M144 384l24 15-9 18-29 8 1-23z" fill="url(#armor)"/><path d="M168 399l20-15 8 30-22 18-15-15z" fill="#455f8c"/>
-  <path d="M212 383l22 13 23-14 14 21 2 24-46 7-22-20z" fill="url(#dark)"/><path d="M234 399l23-16 14 20 2 22-31-8z" fill="url(#armor)"/><path d="M212 384l22 15 8 18-15 15-22-18z" fill="#354b76"/>
-  <path d="M153 290l-15 37 32 17 31-13 30 13 32-17-16-37z" fill="url(#dark)"/>
-  <path d="M153 294l-12 30 29 15 22-18-13-28zM222 293l-13 28 23 18 28-15-13-30z" fill="url(#armor)"/>
-  <path d="M149 183l-21 49 22 61 51 24 51-24 23-61-23-49z" fill="url(#armor)"/>
-  <path d="M150 188l50 23 51-24-12 44-39 22-40-23z" fill="#93bed8"/>
-  <path d="M150 188l10 42 40 23v60l-50-22-20-59z" fill="#435f88"/>
-  <path d="M251 188l-12 43-39 22v60l51-22 22-59z" fill="#26395e"/>
-  <path d="M160 237l28 15-10 38-25-16zM239 237l-27 15 10 38 24-16z" fill="url(#dark)"/>
-  <path d="M160 238l28 15M239 238l-27 15M201 266v33" fill="none" stroke="#83b6d3" stroke-width="1.5"/>
-  <g id="core-light"><path d="M200 215l24 21-8 32h-32l-8-32z" fill="#79ffff" filter="url(#glow)" stroke="none"/></g>
-  <path d="M200 215l24 21-8 32h-32l-8-32z" fill="url(#dark)" stroke="#88c8e0" stroke-width="2"/>
-  <g id="voice-core"><path d="M200 220l19 18-7 25h-24l-7-25z" fill="url(#core)" stroke="#b2fcff"/><path d="M200 220v26l19-8M200 246l-12 17M200 246l12 17M200 246l-19-8" fill="none" stroke="#d6ffff" stroke-width="1"/></g>
-  <g id="left-arm">
-   <path d="M145 186l-35-26-34 28-9 43 31 22 37-25z" fill="url(#armor)"/>
-   <path d="M110 160l-3 42-31-14z" fill="#b4dcf0"/><path d="M107 202l28 26-37 25-31-22z" fill="#344c76"/><path d="M110 160l35 26-10 42-28-26z" fill="#6f8fb9"/>
-   <path d="M81 244l-17 33 6 41 24 16 24-24 2-40-22-18z" fill="url(#dark)"/>
-   <path d="M82 249l-14 28 6 36 19 13 17-19 5-35-17-15z" fill="url(#armor)"/><path d="M69 278l25 12 17-17M94 290l-1 36" fill="none" stroke="#86b5cf"/>
-   <path d="M76 315l-13 20 7 23 23 8 24-16-3-27-20 9z" fill="url(#armor)"/><path d="M70 337l23 9 24-16M93 346v18" fill="none" stroke="#a6c2df"/>
-  </g>
-  <g id="right-arm">
-   <path d="M255 186l35-26 34 28 9 43-31 22-37-25z" fill="url(#armor)"/>
-   <path d="M290 160l3 42 31-14z" fill="#a9ccec"/><path d="M293 202l-28 26 37 25 31-22z" fill="#233658"/><path d="M290 160l-35 26 10 42 28-26z" fill="#7785b7"/>
-   <path d="M319 244l17 33-6 41-24 16-24-24-2-40 22-18z" fill="url(#dark)"/>
-   <path d="M318 249l14 28-6 36-19 13-17-19-5-35 17-15z" fill="url(#armor)"/><path d="M331 278l-25 12-17-17M306 290l1 36" fill="none" stroke="#7596c2"/>
-   <path d="M324 315l13 20-7 23-23 8-24-16 3-27 20 9z" fill="url(#armor)"/><path d="M330 337l-23 9-24-16M307 346v18" fill="none" stroke="#8fb2d2"/>
-  </g>
- </g>
+<g id="body">
+ <image href="/golem.png" width="400" height="400"/>
  <g id="head">
-  <path d="M146 110l17-38 37-21 37 21 18 38-10 61-45 29-45-29z" fill="url(#dark)" stroke="#7293b6"/>
-  <path d="M163 73l37-21v57l-29 14-24-14z" fill="url(#armor)"/>
-  <path d="M200 52l37 21 17 36-24 14-30-14z" fill="#52698e"/>
-  <path d="M163 73l37-21-14 35z" fill="#c2e9f5"/>
-  <path d="M200 52l37 21-23 14z" fill="#9eafd9"/>
-  <path d="M186 87l14-35 14 35-14 22z" fill="url(#violet)"/>
-  <path d="M148 112l23 13 29-14 30 14 23-13-9 55-44 30-44-30z" fill="url(#dark)"/>
-  <path d="M149 115l25 24-18 28z" fill="#7ca5c6"/><path d="M251 115l-25 24 18 28z" fill="#49638d"/>
-  <path d="M174 141l26 11 26-11-7 35-19 20-19-20z" fill="#40597d"/>
-  <path d="M174 141l26 11v44l-19-20z" fill="#5e7ca2"/>
-  <g id="eyes-open" fill="#9af9ff" stroke="none"><path d="M163 124l27 8-2 8-22-8z"/><path d="M237 124l-27 8 2 8 22-8z"/></g>
-  <path d="M200 118l5 12-5 13-5-13z" fill="#b9ceee" stroke="#8ba1ca" stroke-width="1"/>
-  <path d="M164 111l22-13M236 111l-22-13" stroke="#e2f8ff" stroke-width="1"/>
+  <g id="eyes-open" fill="#b3ffda" filter="url(#glow)"><ellipse cx="191" cy="106" rx="7" ry="3"/><ellipse cx="204" cy="106" rx="7" ry="3"/></g>
  </g>
+ <g id="core-light"><ellipse cx="197" cy="166" rx="32" ry="30" fill="#46ff95" filter="url(#glow)"/></g>
+ <g id="voice-core"><ellipse cx="197" cy="166" rx="30" ry="29" fill="url(#emerald)"/></g>
 </g>
 </svg>

@@ -2,9 +2,7 @@
   const mascot = document.getElementById('mascot');
   // 固定ローカル素材。外部SVG・ユーザー入力を挿入しない。
   document.getElementById('art').innerHTML = await (await fetch('/mascot.svg')).text();
-  const head = document.getElementById('head');
   const body = document.getElementById('body');
-  const tail = document.getElementById('tail');
   const motion = new VoiceMotion();
   let state = { level: 0, active: false, settings: { threshold: .025, gain: 2.5, motion: .7 } };
   let received = 0;
@@ -28,11 +26,10 @@
     // 口を持たない結晶体。声はコアの発光と精密な装甲の動きで表現。
     const amount = reduced.matches ? 0 : state.settings.motion;
     const bounce = Math.sin(now / 100) * pose.amount * 2.5 * amount;
-    const idle = Math.sin(now / 1600) * .35 * amount;
+    const idle = Math.sin(now / 1600) * .25 * amount;
     mascot.style.transform = `translateY(${-Math.abs(bounce)}px)`;
-    head.style.transform = `rotate(${idle + pose.amount * Math.sin(now / 260) * .8 * amount}deg)`;
-    body.style.transform = `scale(1,${1 + Math.sin(now / 900) * .007 * amount})`;
-    tail.style.transform = `rotate(${Math.sin(now / (pose.open ? 150 : 750)) * (2 + pose.amount * 3) * amount}deg)`;
+    body.style.transform = `rotate(${idle}deg) scale(1,${1 + Math.sin(now / 1200) * .004 * amount})`;
+    mascot.style.setProperty('--voice-energy', pose.amount.toFixed(3));
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

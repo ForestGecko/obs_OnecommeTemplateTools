@@ -21,7 +21,7 @@ function createServer() {
     '/': ['control.html', 'text/html'], '/control.js': ['control.js', 'text/javascript'],
     '/control.css': ['control.css', 'text/css'], '/meter-worklet.js': ['meter-worklet.js', 'text/javascript'], '/overlay.html': ['overlay.html', 'text/html'],
     '/overlay.js': ['overlay.js', 'text/javascript'], '/mascot.css': ['mascot.css', 'text/css'],
-    '/mascot.svg': ['mascot.svg', 'image/svg+xml'], '/model.js': ['model.js', 'text/javascript'],
+    '/mascot.svg': ['mascot.svg', 'image/svg+xml'], '/golem.png': ['golem.png', 'image/png'], '/model.js': ['model.js', 'text/javascript'],
   };
   const server = http.createServer(async (req, res) => {
     const port = server.address().port;
