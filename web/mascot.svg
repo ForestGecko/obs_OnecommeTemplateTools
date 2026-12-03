@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="大きなエメラルド結晶と重厚な装甲を持つ、口のないゴーレム">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 268" role="img" aria-label="大きなエメラルド結晶と重厚な装甲を持つ、口のないゴーレムの上半身">
 <defs>
  <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
  <radialGradient id="emerald"><stop stop-color="#eefff1" stop-opacity=".8"/><stop offset=".4" stop-color="#74ffac" stop-opacity=".5"/><stop offset="1" stop-color="#1cff83" stop-opacity="0"/></radialGradient>
