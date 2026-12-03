@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const settingsKeys = ['threshold', 'gain', 'motion', 'size', 'side', 'bottom', 'inset'];
+const settingsKeys = ['threshold', 'gain', 'motion', 'size', 'side', 'bottom', 'inset', 'yaw', 'tilt', 'upAxis', 'tint'];
 let stream, context, source, meter, token, demoTimer, demoUntil = 0, heartbeat;
 let running = false, starting = false, pendingLevel = false, latestLevel = 0;
 let settingsTimer;
@@ -10,7 +10,7 @@ async function api(route, data) {
   if (!response.ok) throw new Error(await response.text());
   return response.json();
 }
-function settings() { return Object.fromEntries(settingsKeys.map(key => [key, key === 'side' ? $(key).value : Number($(key).value)])); }
+function settings() { return Object.fromEntries(settingsKeys.map(key => [key, ['side','upAxis','tint'].includes(key) ? $(key).value : Number($(key).value)])); }
 function labels() {
   for (const key of settingsKeys) if ($(`${key}-output`)) $(`${key}-output`).textContent = `${$(key).value}${['size','bottom','inset'].includes(key) ? 'px' : ''}`;
   $('threshold-line').style.left = `${Math.min(100, Number($('threshold').value) * 400)}%`;
@@ -105,12 +105,12 @@ $('copy').onclick = async () => {
 for (const key of settingsKeys) $(key).addEventListener('input', () => {
   labels(); clearTimeout(settingsTimer);
   settingsTimer = setTimeout(async () => {
-    try { const data = settings(); await api('settings', data); localStorage.setItem('crystal-settings-v2', JSON.stringify(data)); }
+    try { const data = settings(); await api('settings', data); localStorage.setItem('stl-settings-v1', JSON.stringify(data)); }
     catch (error) { status(`設定を保存できませんでした：${error.message}`, true); }
   }, 100);
 });
 try {
-  const saved = JSON.parse(localStorage.getItem('crystal-settings-v2') || '{}');
+  const saved = JSON.parse(localStorage.getItem('stl-settings-v1') || '{}');
   for (const key of settingsKeys) if (Object.hasOwn(saved, key)) $(key).value = saved[key];
 } catch { /* ストレージが無効な場合も既定値で動作する */ }
 labels(); api('settings', settings()).catch(error => status(error.message, true));

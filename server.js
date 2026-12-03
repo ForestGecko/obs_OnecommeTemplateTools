@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-const DEFAULT_SETTINGS = { threshold: 0.025, gain: 2.5, size: 440, side: 'right', bottom: 0, inset: 20, motion: 0.7 };
+const DEFAULT_SETTINGS = { threshold: 0.025, gain: 2.5, size: 440, side: 'right', bottom: 0, inset: 20, motion: 0.7, yaw: 90, tilt: 0, upAxis: 'z', tint: 'silver' };
 function createServer() {
   const clients = new Set();
   let owner = null;
@@ -18,10 +18,13 @@ function createServer() {
   }, 500);
   timer.unref();
   const files = {
+    '/model.stl': ['model.stl', 'application/octet-stream'],
+    '/vendor/three.module.js': ['vendor/three.module.js', 'text/javascript'],
+    '/vendor/STLLoader.js': ['vendor/STLLoader.js', 'text/javascript'],
     '/': ['control.html', 'text/html'], '/control.js': ['control.js', 'text/javascript'],
     '/control.css': ['control.css', 'text/css'], '/meter-worklet.js': ['meter-worklet.js', 'text/javascript'], '/overlay.html': ['overlay.html', 'text/html'],
     '/overlay.js': ['overlay.js', 'text/javascript'], '/mascot.css': ['mascot.css', 'text/css'],
-    '/mascot.svg': ['mascot.svg', 'image/svg+xml'], '/golem.png': ['golem.png', 'image/png'], '/model.js': ['model.js', 'text/javascript'],
+    '/model.js': ['model.js', 'text/javascript'],
   };
   const server = http.createServer(async (req, res) => {
     const port = server.address().port;
@@ -63,13 +66,16 @@ function createServer() {
             state = { ...state, active: true, level: data.level }; lastInput = Date.now();
           }
         } else if (url.pathname === '/api/settings') {
-          const limits = { threshold: [0.001, 0.2], gain: [0.5, 8], size: [120, 600], bottom: [0, 300], inset: [0, 300], motion: [0, 1] };
+          const limits = { threshold: [0.001, 0.2], gain: [0.5, 8], size: [120, 600], bottom: [0, 300], inset: [0, 300], motion: [0, 1], yaw: [-180,180], tilt: [-90,90] };
           const next = { ...state.settings };
           for (const [key, [min, max]] of Object.entries(limits)) {
             if (Object.hasOwn(data, key)) {
               if (!Number.isFinite(data[key]) || data[key] < min || data[key] > max) throw Error(`Invalid ${key}`);
               next[key] = data[key];
             }
+          }
+          for (const [key, allowed] of Object.entries({upAxis:['z','y'],tint:['jade','silver']})) {
+            if(Object.hasOwn(data,key)){if(!allowed.includes(data[key]))throw Error('Invalid '+key);next[key]=data[key];}
           }
           if (Object.hasOwn(data, 'side')) {
             if (!['left', 'right'].includes(data.side)) throw Error('Invalid side');
@@ -95,6 +101,6 @@ if (require.main === module) {
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('MASCOT_PORT must be 1024–65535');
   const server = createServer();
   server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `ポート ${port} は使用中です。起動済みのツールを確認してください。` : error.message); process.exitCode = 1; });
-  server.listen(port, '127.0.0.1', () => console.log(`Crystal Golem\n操作画面: http://127.0.0.1:${port}/\nOBS: http://127.0.0.1:${port}/overlay.html\n終了: Ctrl+C`));
+  server.listen(port, '127.0.0.1', () => console.log(`STL 3D Mascot\n操作画面: http://127.0.0.1:${port}/\nOBS: http://127.0.0.1:${port}/overlay.html\n終了: Ctrl+C`));
 }
 module.exports = { createServer };

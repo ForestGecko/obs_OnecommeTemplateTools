@@ -1,6 +1,6 @@
 {
-  "name": "プリズム / 声で動くクリスタルゴーレム",
+  "name": "STL / 声で動く3Dマスコット",
   "author": "ForestGecko",
-  "link": "https://github.com/ForestGecko/comment-counter-notification",
-  "description": "マイク音量でコアが発光し、体が微かに動く独立マスコット。付属ローカルツールを先に起動してください。"
+  "link": "https://github.com/ForestGecko/obs_OnecommeTemplateTools",
+  "description": "アップロードしたSTLを本物の3Dで表示。マイク音量で揺れ・発光。付属ローカルツールを先に起動してください。"
 }
